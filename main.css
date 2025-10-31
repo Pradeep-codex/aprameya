@@ -1,0 +1,348 @@
+/* ================== RESET ================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body, html {
+  height: 100%;
+  overflow-x: hidden;
+  background: #000;
+}
+
+/* ================== NAVBAR ================== */
+.navbar {
+  height: 80px;          /* FIX HEIGHT */
+  padding: 80px 40px;       /* Reduce vertical padding */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  width: 100%;
+  top: 0; left: 0;
+  z-index: 20;
+}
+
+.nav-logo-left {
+  height: 14vh;      /* you can change this */
+  max-height: 105px;  /* stops stretching */
+  width: auto;
+  top: -80px;
+}
+
+.nav-logo-right {
+  height: 20vh;       /* also change as needed */
+  max-height: 150px;
+  width: auto;
+}
+
+
+/* Desktop Navigation Links */
+.nav-links li a {
+  position: relative;
+  color: #c9f8ff;
+  text-decoration: none;
+  font-family: "Pirata One", system-ui;
+  font-size: 2.2rem;
+  letter-spacing: 0.4rem;
+  transition: 0.4s ease;
+  padding: 4px 0;
+
+  /* Neon Glow */
+  text-shadow: 0 0 12px #0ff, 0 0 24px #00eaff, 0 0 40px #00f7ff;
+}
+.nav-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  gap: 2.5vw;
+}
+
+/* Hover text glow pulse */
+.nav-links li a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 18px #00f7ff, 0 0 45px #00eaff, 0 0 80px #0ff;
+  transform: scale(1.1);
+}
+
+/* UNDERLINE from center */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+
+  /* Neon gradient */
+  background: linear-gradient(90deg, transparent, #00eaff, #0ff, #00eaff, transparent);
+  filter: drop-shadow(0 0 8px #0ff);
+  
+  transform: translateX(-50%);
+  transition: 0.35s ease-out;
+}
+
+.nav-links li a:hover::after {
+  width: 130%;
+}
+
+/* Shimmer highlight effect */
+.nav-links li a:hover {
+  animation: neonShimmer 1.6s infinite alternate;
+}
+
+@keyframes neonShimmer {
+  0% {
+    text-shadow: 0 0 12px #00eaff, 0 0 30px #00eaff;
+  }
+  100% {
+    text-shadow: 0 0 25px #00f7ff, 0 0 60px #00eaff;
+  }
+}
+
+
+/* ================== BURGER ICON ================== */
+.menu-icon {
+  display: none;
+  color: #00ffff;
+  cursor: pointer;
+  z-index: 30;
+}
+
+/* ================== MOBILE SLIDE MENU ================== */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -260px;
+  width: 260px;
+  height: 100%;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  padding-top: 100px;
+  transition: right .45s cubic-bezier(.6, .04, .25, 1);
+  z-index: 40;
+}
+
+.mobile-menu a {
+  padding: 18px 30px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: .3s;
+}
+.mobile-menu a:hover {
+  color: #00ffff;
+  transform: translateX(10px);
+}
+
+/* Dark Overlay When Menu Opens */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(3px);
+  display: none;
+  z-index: 35;
+}
+
+/* ================== HERO SECTION ================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  background: url('images/bg2.jpeg') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero .overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+  animation: fadeIn 2s ease-in;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ap-title{
+  background-image: url('images/aprameya.png');
+  background-size: contain;
+  object-fit: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 200px;
+  width: 60vw;
+  display: flex;
+  justify-content : center;
+}
+
+.ap-logo {
+  width: 40vh;
+  animation: floatLogo 6s ease-in-out infinite;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  text-shadow: 0 0 20px #00ffff;
+  animation: pulse 3s infinite;
+}
+
+.hero-content p {
+  font-family: "Pirata One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.4rem;
+  font-size: 2rem;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { text-shadow: 0 0 20px #00ffff; }
+  50% { text-shadow: 0 0 40px #00ffff; }
+}
+
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+#particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+/* ================== RESPONSIVE ================== */
+/* ====== Tablets / Mobile ====== */
+@media(max-width: 768px){
+  .nav-links { display: none; }
+  .menu-icon { display: block; }
+  .nav-logo-right { display: none; }
+  .ap-title{height: 100px;}
+
+  /* Adjust left logo size */
+  .nav-logo-left {
+    height: 100px !important;  /* adjust as needed */
+    width: auto;
+  }
+
+  /* Adjust menu icon position if needed */
+  .menu-icon {
+    position: relative;       /* or absolute if you want fixed on top-right */
+    top: -30px;
+    right: -10px;
+    font-size: 50px;
+  }
+
+  .hero-content h1 { font-size: 2rem; }
+  .ap-logo { width: 25vh; }
+}
+
+/* ====== Small Mobile ====== */
+@media(max-width: 480px){
+  .hero-content h1 { font-size: 1.6rem; }
+  .hero-content p { font-size: 0.8rem; }
+  .ap-logo { width: 29vh; }
+  .hero-content p{letter-spacing: 0.2rem; font-size: 1rem;}
+  /* Adjust left logo for very small screens */
+  .nav-logo-left {
+    height: 70px !important;  /* adjust as needed */
+    width: auto;
+    margin: -40px 0px 0px -40px;
+  }
+
+  /* Navbar images default */
+  .navbar img { height: auto; }
+
+}
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 34px;
+  color: #00ffff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  color: #ffffff;
+  text-shadow: 0 0 15px #00ffff;
+  transform: scale(1.15);
+}
+
+
+
+/* about sectio */
+.about-section {
+  min-height: 200vh; /* enough scroll space */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 100px;
+}
+
+/* About Boxes */
+.about-box {
+  width: 60%;
+  background: rgba(255, 255, 255, 0.1); /* transparent */
+  border: 2px solid rgba(255,255,255,0.5);
+  padding: 40px;
+  margin: 150px 0;
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 1s ease;
+  color: white;
+  backdrop-filter: blur(5px);
+  border-radius: 12px;
+}
+
+/* Active state for animation */
+.about-box.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Slide to left and fix (sticky effect) */
+.about-box.fixed-left {
+  position: sticky;
+  top: 100px;
+  transform: translateX(-20px);
+}
+
+/* Headings */
+.about-box h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about-box p {
+  font-size: 1.2rem;
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mystical IT Fest</title>
+  <link rel="stylesheet" href="main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Bebas+Neue&family=Big+Shoulders+Stencil:opsz,wght@10..72,100..900&family=Cherry+Bomb+One&family=Cutive+Mono&family=Jua&family=MedievalSharp&family=Monoton&family=Permanent+Marker&family=Pirata+One&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.3/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.3/ScrollTrigger.min.js"></script>
+
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <img src="images/clg.png" alt="College Logo" class="nav-logo-left">
+
+    <!-- BURGER ICON (mobile only) -->
+    <div class="menu-icon" id="menuBtn">☰</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">Brochure</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <img src="images/sparx.png" alt="Fest Logo" class="nav-logo-right">
+  </nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="close-btn" id="closeBtn">✕</div>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  <a href="#">Events</a>
+  <a href="#">Brochure</a>
+  <a href="#">Contact</a>
+</div>
+
+  <!-- MOBILE SLIDE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Events</a>
+    <a href="#">Brochure</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <!-- DARK BLUR OVERLAY WHEN MENU OPENS -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <canvas id="particles"></canvas>
+
+    <div class="hero-content">
+      <img src="images/fest-logo.png" alt="Fest Emblem" class="ap-logo">
+      <div class="ap-title"></div>
+      <p>Where Ancient Spirits Fuel Modern Sparks</p>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+   <section class="about-section">
+    <div class="about-box mca">
+      <h2>MCA Department</h2>
+      <p>Details about MCA Department go here...</p>
+    </div>
+    <div class="about-box fest">
+      <h2>Aprameya Fest</h2>
+      <p>Details about Aprameya Fest go here...</p>
+    </div>
+  </section>
+
+
+
+  <script src="main.js"></script>
+</body>
+</html>
